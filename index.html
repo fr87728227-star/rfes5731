@@ -2,6 +2,8 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>九州 6 日家族旅遊手冊</title>
+<meta name="claude:search" content="九州福岡、別府、湯布院、太宰府六天家族自由行的手機版互動手冊。可看行程、航班、住宿、記錄與分攤花費、公積金結算、行前清單和伴手禮推薦，繪本風格，開啟需輸入密碼。類似旅遊行程 App。">
+<meta name="color-scheme" content="light">
 <style>
 :root{--bg:#FAF7F0;--ink:#2C221E;--yel:#FFD66B;--pink:#F59A8B;--grn:#4E8F5B;--pale:#FFF3C9;--card:#fff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -62,7 +64,7 @@ const DAYS=[
 ['14:00-14:30','⛩️ 櫛田神社','景點','🕒 4:00–22:00。參觀巨大山笠',0],
 ['14:30-15:00','🥖 The Full Full Hakata','用餐','🕒 10:00–19:00（週二公休）。明太子麵包',500],
 ['15:00-18:00','🛍️ 博多運河城','購物','🕒 商店約 10:00–21:00（餐廳依店而異）。水舞秀。B1三麗鷗・橡樹共和國・Lawson・松本清；1F GAP・鋼彈・adidas；2F asics・disney・鬼塚虎・3coins+；3F THE NORTH FACE・ABC mart・muji；4F宜得利',0],
-['18:00-19:00','🍰 晚餐：Kirby Café HAKATA','用餐','需官網預約，無現場候位',3000],
+['18:00-19:00','🍰 晚餐：Kirby Café HAKATA','用餐','',3000],
 ['21:00','🏨 回飯店','住宿','',0]],tip:'卡比咖啡廳務必先預約，並準時報到。'},
 {d:'02/20（六）',t:'親子放電 ➔ 天神購物',s:'🚶 飯店周邊　🏨 &Here HAKATA',dc:'方便跑跳的休閒裝，孩子帶外套',i:[
 ['09:00-09:30','🍳 早餐：飯店','用餐','',500],
@@ -76,7 +78,8 @@ const DAYS=[
 ['10:30-12:00','🌳 大濠公園','景點','🕒 全天開放。湖畔散步',0],
 ['12:30-14:00','🍚 午餐：めんたい料理 博多 椒房庵','用餐','🕒 11:00–16:00、17:00–22:00。JR博多城9樓。招牌「博多明鯛拌飯」約¥3,080～3,300（先原味，再加高湯做茶泡飯）',3200],
 ['14:30-18:00','🎁 博多站名產街 Ming','購物','🕒 09:00–21:00。買福砂屋蜂蜜蛋糕',0],
-['18:30-20:00','🍲 晚餐：博多華味鳥 祇園店','用餐','博多水炊雞肉鍋',3500]],tip:'明天要取車，今晚先把行李整理好。'},
+['18:30-20:00','🍲 晚餐：博多華味鳥 祇園店','用餐','博多水炊雞肉鍋',3500],
+['20:30','🏨 回飯店','住宿','',0]],tip:'明天要取車，今晚先把行李整理好。'},
 {d:'02/22（一）',t:'博多取車自駕 ➔ 別府海地獄 ➔ 入住杉乃井',s:'🚗 自駕約2.5小時（145公里）　🏨 別府杉乃井',dc:'溫泉＋自駕：好穿脫的鞋、泳衣',i:[
 ['07:30','🏨 飯店','住宿','',0],
 ['08:00-09:30','🚗 租車 & 退房','交通','取車後前往別府',0],
@@ -90,14 +93,15 @@ const DAYS=[
 ['09:00-13:00','🦁 九州自然動物園','景點','🕒 08:50–16:00。午餐在園區家庭式洋食餐廳',3000],
 ['13:30-17:30','🏘️ 湯布院','景點','',2000],
 ['18:30-20:10','🍽️ 晚餐：1F TERRACE & DINING SORA','用餐','',4000],
-['13:00-22:00','🎳 SUGINOI BOWL & PARK','景點','🕒 13:00–22:00。保齡球平日¥600／週末¥700/局，租鞋¥400；卡拉OK 8人房¥3,000/時、16人房¥5,000/時；飛鏢¥1,000/30分',1500]],tip:'湯布院商店街下午較擁擠，建議先停車再步行。'},
+['20:10-22:00','🎳 SUGINOI BOWL & PARK','景點','🕒 13:00–22:00。保齡球平日¥600／週末¥700/局，租鞋¥400；卡拉OK 8人房¥3,000/時、16人房¥5,000/時；飛鏢¥1,000/30分',1500]],tip:'湯布院商店街下午較擁擠，建議先停車再步行。'},
 {d:'02/24（三）',t:'太宰府天滿宮 ➔ LaLaport 福岡 ➔ 機場返家',s:'🚗 杉乃井→太宰府→福岡機場　🛫 CI117 福岡 20:35',dc:'輕便舒適，方便長途飛行',i:[
 ['07:00-08:00','🍳 早餐 & 退房','住宿','退房後前往太宰府',0],
 ['10:00-12:30','⛩️ 太宰府天滿宮','景點','🕒 依季節約 6:00–19:00。參道可買梅枝餅',500],
 ['12:30-13:00','🍵 午餐：梅枝餅・親子丼 笠乃家','用餐','🕒 10:00–17:30。菜單｜丼飯與飯類：親子丼、木の葉丼（約¥1,100～1,300）、玉子丼（約¥950～1,100，部分附吸物）、肉丼（約¥1,250～1,600）、梅の実ひじきおにぎり（約¥600）。麵食：通りゃんせ（にゅう麺）熱湯麵線約¥1,200。甘味與飲品：梅ヶ枝餅、抹茶セット／野立コーヒーセット約¥650～700、梅ヶ枝餅ぜんざい／冷やし白玉ぜんざい約¥700，另有咖啡、冰咖啡、果汁・可樂、漂浮飲品。價格以現場為準。',1300],
 ['13:30-17:00','🛍️ LaLaport 福岡','購物','🕒 商店約 10:00–21:00（餐廳依店而異）。1F：3COINS+plus・LOWRYS FARM・niko and・松本清・MUJI；2F：COACH／Coachtopia・GU・RANDA・Toys"R"Us・UNITED ARROWS・UNIQLO；3F：BREEZE・petit main・MARKEY’S・DAISO・YAMADA DENKI',0],
 ['17:30-18:00','🚗 還車：Toyota Rent a Car 機場店','交通','還車後搭接駁車到福岡國際機場航廈。還車前先加滿油',0],
-['19:00-20:00','🍜 晚餐：機場美食街','用餐','CI117 起飛 20:35，建議起飛前 2 小時（約 18:35）先完成報到、託運行李',2000]],tip:'先在機場報到、託運行李，再安心吃晚餐。'}];
+['19:00-20:00','🍜 晚餐：機場美食街','用餐','CI117 起飛 20:35，建議起飛前 2 小時（約 18:35）先完成報到、託運行李',2000],
+['22:20','🛬 抵達桃園國際機場第二航廈','交通','',0]],tip:'先在機場報到、託運行李，再安心吃晚餐。'}];
 const SOUV=[['福太郎 明太子仙貝','零食甜點','博多站名產街 Ming','','マイング 博多駅'],['吉野堂 小雞饅頭','零食甜點','博多站名產街 Ming','','マイング 博多駅'],['AMANBERRY 草莓奶油餅乾','零食甜點','博多阪急 B1','福岡市博多區博多駅中央街1-1','AMANBERRY 博多阪急'],['福砂屋 蜂蜜蛋糕','零食甜點','博多站名產街 Ming','','福砂屋 博多駅 マイング'],['PRESS BUTTER SAND 草莓焦糖奶油夾心餅乾','零食甜點','天神地下街','','PRESS BUTTER SAND 天神地下街店'],['Sugar Butter Tree 甘王草莓奶油','零食甜點','博多車站','','シュガーバターツリー 博多駅'],['MUHI 無比寶貝止癢液','藥妝','藥妝店'],['Nature Conc 藥用足部角質柔潤塗抹液','藥妝','藥妝店']];
 const EM={'福太郎 明太子仙貝':'🍘','吉野堂 小雞饅頭':'🐥','AMANBERRY 草莓奶油餅乾':'🍓','福砂屋 蜂蜜蛋糕':'🍰','PRESS BUTTER SAND 草莓焦糖奶油夾心餅乾':'🍪','Sugar Butter Tree 甘王草莓奶油':'🍓','MUHI 無比寶貝止癢液':'🧴','Nature Conc 藥用足部角質柔潤塗抹液':'🦶'};
 const FOOD=[['福岡','炸豬排 光 冷泉公園店','行程','里肌豬排，先沾鹽再沾醬，白飯免費續'],['福岡','博多 椒房庵','行程','明鯛拌飯，三種吃法'],['福岡','博多華味鳥 祇園店','行程','博多水炊雞肉鍋'],['別府','地獄蒸工房 鐵輪','行程','用溫泉蒸氣蒸海鮮與蔬菜']];
@@ -105,7 +109,7 @@ const PH=[['問候',[['你好','こんにちは','konnichiwa'],['謝謝','あり
 const PACK=['護照（效期6個月以上）','台灣駕照正本＋駕照日文譯本','Visit Japan Web QR Code 截圖','日幣現金 / 信用卡','行動電源（隨身）','網卡 / eSIM','保暖衣物（2月）','泳衣、泳帽（杉乃井）','常備藥品','轉接頭與充電線'];
 const MC={'地獄蒸工房':['46 522 403*20'],'別府海地獄':['海地獄停車場|46 521 440*63'],'入住杉乃井':['46 401 832*34'],'TERRACE':['46 401 832*34'],'九州自然動物園':['46 634 658*87'],'湯布院':['金鱗湖前停車場|269 359 552*47','由布院駅停車場|269 357 176*78'],'LaLaport':['13 232 326*08'],'太宰府天滿宮':['太宰府停車場入口|55 333 801*67']};
 DAYS.forEach(d=>d.i.forEach(x=>{for(const k in MC)if(x[1].includes(k))x[5]=MC[k]}));
-const LK={'動物園':['🌐 官網','https://africansafari.co.jp'],'炸豬排':['🍽️ 菜單','https://s.tabelog.com/fukuoka/A4001/A400102/40059438/dtlmenu/'],'運河城':['🏬 樓層介紹','https://canalcity.co.jp/shopsearch/floor/101'],'LaLaport':['🏬 樓層介紹','https://mitsui-shopping-park.com/tw/lalaport/fukuoka/floor/']};
+const LK={'麵包超人':['🌐 官網','https://www.fukuoka-anpanman.jp'],'動物園':['🌐 官網','https://africansafari.co.jp'],'炸豬排':['🍽️ 菜單','https://s.tabelog.com/fukuoka/A4001/A400102/40059438/dtlmenu/'],'運河城':['🏬 樓層介紹','https://canalcity.co.jp/shopsearch/floor/101'],'LaLaport':['🏬 樓層介紹','https://mitsui-shopping-park.com/tw/lalaport/fukuoka/floor/']};
 DAYS.forEach(d=>d.i.forEach(x=>{for(const k in LK)if(x[1].includes(k))x[6]=LK[k]}));
 const OV=[['🏨 飯店','&Here FUKUOKA HAKATA'],['早餐：飯店','&Here FUKUOKA HAKATA'],['機場集合報到','桃園機場第二航廈 出境大廳'],['抵達福岡機場','福岡空港'],['早餐 & 退房','杉乃井ホテル'],['回飯店','&Here FUKUOKA HAKATA'],['租車','&Here FUKUOKA HAKATA'],['入住杉乃井','杉乃井ホテル'],['TERRACE','杉乃井ホテル'],['SUGINOI','杉乃井ホテル'],['星巴克','福岡大濠公園 スターバックス'],['還車','トヨタレンタカー 福岡空港店'],['機場美食街','福岡空港 国内線ターミナル'],['地獄蒸工房','地獄蒸し工房 鉄輪'],['早餐',null],['麵包超人','福岡アンパンマンこどもミュージアム inモール'],['Kirby','カービィカフェ ハカタ'],['笠乃家','笠乃家 太宰府']];
 function mq(x){for(const [k,q] of OV)if(x[1].includes(k))return q;return x[1].replace(/^[^\p{L}\p{N}&]+/u,'').replace(/^(午餐|晚餐)：/,'').replace(/（.*?）/g,'')}
@@ -124,12 +128,22 @@ const LEG=[[['抵達','✈️ 飛機 CI110','約 2 小時 10 分','','桃園機�
 [['動物園','🚗 自駕','34 分鐘','19 公里','杉乃井ホテル → 九州自然動物園'],['湯布院','🚗 自駕','30 分鐘','16 公里'],['TERRACE','🚗 自駕','30 分鐘','19 公里']],
 [['太宰府天滿宮','🚗 自駕','1 小時 49 分鐘','127 公里','杉乃井ホテル → 太宰府天滿宮'],['LaLaport','🚗 自駕','23 分鐘','13 公里','太宰府天滿宮 → LaLaport 福岡'],['機場美食街','🚌 接駁車','','','Toyota Rent a Car 機場店 → 福岡機場航廈']]];
 const cn=n=>n.replace(/^[^\p{L}\p{N}&]+/u,'').replace(/^(午餐|晚餐)：/,'');
+const GR=[[0,'機場集合報到',null,'+08:00'],[2,'華味鳥'],[3,'租車','09:30'],[3,'TERRACE'],[4,'TERRACE'],[1,'早餐','end'],[4,'早餐','end'],[5,'早餐','end'],[5,'笠乃家'],[5,'LaLaport','end']],GL=[];
+GR.forEach(([d,k,t,tz])=>{const x=DAYS[d].i.find(y=>y[1].includes(k));if(!x)return;x[7]=1;const hm=t==='end'?x[0].split('-')[1]:t||x[0].split('-')[0];GL.push({ms:Date.parse(`2027-02-${19+d}T${hm}:00${tz||'+09:00'}`),n:cn(x[1]),hm,d})});
+GL.sort((a,b)=>a.ms-b.ms);
+function cdHtml(){const now=Date.now(),nx=GL.find(g=>g.ms>now);
+if(!nx)return '<div class="big">旅程已圓滿結束，平安回家 🏠</div>';
+if(now<GL[0].ms-864e5){const dl=Math.ceil((START-now)/864e5);return `<div class="big">${dl>0?`距離出發還有 ${dl} 天 🧳`:'就要出發了！🛫'}</div>`}
+let t=Math.floor((nx.ms-now)/1000);const dd=Math.floor(t/86400);t%=86400;const f=n=>String(n).padStart(2,'0');
+return `<div style="text-align:center"><div class="sub">下一個集合 · Day ${nx.d+1} ${nx.hm}</div><div style="font-size:44px;font-weight:900;color:#9b1c1c;letter-spacing:1px;line-height:1.2">${dd?dd+'天 ':''}${f(Math.floor(t/3600))}:${f(Math.floor(t%3600/60))}:${f(t%60)}</div><div class="big" style="font-size:18px">${nx.n}</div></div>`}
 function legHtml(x){if(S.f!=='全部')return '';const L=LEG[S.day].find(l=>x[1].includes(l[0]));if(!L)return '';const I=DAYS[S.day].i,pv=I[I.indexOf(x)-1];
 return `<div class="leg"><b>${L[1]}</b>　${L[4]||(pv?cn(pv[1])+' → '+cn(x[1]):'')}<br>${L[2]?'⏱️ '+L[2]:''}${L[3]?'　📏 '+L[3]:''}</div>`}
 const LOC=[['福岡',33.59,130.40],['福岡',33.59,130.40],['福岡',33.59,130.40],['別府',33.28,131.50],['湯布院',33.26,131.36],['太宰府',33.52,130.52]];
 const FB=[{ic:'🌥️',hi:10,lo:3,rp:40},{ic:'🌥️',hi:10,lo:3,rp:40},{ic:'🌥️',hi:10,lo:3,rp:40},{ic:'🌥️',hi:11,lo:3,rp:35},{ic:'☁️',hi:8,lo:0,rp:40},{ic:'🌥️',hi:10,lo:3,rp:40}],WX={};
 const wic=c=>c===0?'☀️':c<3?'🌤️':c===3?'☁️':c<50?'🌫️':c<70?'🌧️':c<80?'❄️':c<90?'🌦️':'⛈️';
-function wxbar(){const w=WX[S.day]||FB[S.day];return `<div id="wx"><span style="font-size:22px">${w.ic}</span><b>${LOC[S.day][0]}</b><span>高 ${w.hi}° / 低 ${w.lo}°</span><span>☔ ${w.rp==null?'--':w.rp+'%'}</span><span class="sub">${w.live?'即時預報':'2月平年參考'}</span></div>`}
+const CUR={};
+async function lc(){const seen={};for(const L of LOC){if(seen[L[0]])continue;seen[L[0]]=1;try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${L[1]}&longitude=${L[2]}&current=temperature_2m,weather_code&timezone=Asia%2FTokyo`);if(!r.ok)continue;const c=(await r.json()).current;CUR[L[0]]={t:Math.round(c.temperature_2m),ic:wic(c.weather_code)}}catch(e){}}if(S.tab===1&&!S.form&&!S.rform)draw()}
+function wxbar(){const w=WX[S.day]||FB[S.day];return `<div id="wx"><span style="font-size:22px">${w.ic}</span><b>${LOC[S.day][0]}</b><span>高 ${w.hi}° / 低 ${w.lo}°</span><span>☔ ${w.rp==null?'--':w.rp+'%'}</span>${CUR[LOC[S.day][0]]?`<span>現在 ${CUR[LOC[S.day][0]].ic} ${CUR[LOC[S.day][0]].t}°</span>`:''}<span class="sub">${w.live?'即時預報':'2月平年參考'}</span></div>`}
 async function lw(){for(let i=0;i<6;i++){const d='2027-02-'+(19+i);if((Date.parse(d)-Date.now())/864e5>15)continue;try{const L=LOC[i],r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${L[1]}&longitude=${L[2]}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&start_date=${d}&end_date=${d}`);if(!r.ok)continue;const q=(await r.json()).daily;WX[i]={ic:wic(q.weather_code[0]),hi:Math.round(q.temperature_2m_max[0]),lo:Math.round(q.temperature_2m_min[0]),rp:q.precipitation_probability_max[0],live:1}}catch(e){}}if(S.tab===1)draw()}
 function noteHtml(t){if(!t)return '';const m=t.match(/^(🕒[^。]*)。?([\s\S]*)$/);const b='margin-top:6px;font-size:14.5px';if(!m)return `<div style="${b}">${t}</div>`;return `<div style="${b}"><div style="font-weight:800">${m[1]}</div>${m[2]?`<div style="margin-top:3px">${m[2]}</div>`:''}</div>`}
 function dnT(x){const k=S.day+'-'+x[1];return `<span class="dn ${S.dn[k]?'y':''}" onclick="event.stopPropagation();tdone('${k.replace(/'/g,'')}')">${S.dn[k]?'☑ 完成':'☐ 完成'}</span>`}
@@ -137,7 +151,7 @@ function tdone(k){S.dn[k]=!S.dn[k];SV('dn',S.dn);draw()}
 const PQ={'海地獄停車場':'海地獄駐車場','金鱗湖前停車場':'金鱗湖入口前駐車場','由布院駅停車場':'由布院駅駐車場','太宰府停車場入口':'太宰府天満宮 駐車場入口'};
 const TPEURL='https://www.google.com/maps/place/337桃園市大園區第二航廈/@25.0774948,121.2321808,16z/data=!4m6!3m5!1s0x34429fc42410536d:0x7bfbe88240f6c391!8m2!3d25.0774948!4d121.2321808!16s%2Fg%2F11bw3fclyn?g_ep=Eg1tbF8yMDI2MTIwOF8wIJvbDyoASAJQAg%3D%3D';
 function lk(x){const q=mq(x);const st='onclick="event.stopPropagation()" target="_blank" rel="noopener"';let h='<div style="margin-top:6px">';
-if(q)h+=`<a class="btn s" ${st} href="${x[1].includes('機場集合報到')?TPEURL:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)}">📍 地圖</a>`;
+if(q)h+=`<a class="btn s" ${st} href="${(x[1].includes('機場集合報到')||x[1].includes('桃園國際機場第二航廈'))?TPEURL:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)}">📍 地圖</a>`;
 (x[5]||[]).forEach(m=>{const[l,c]=m.includes('|')?m.split('|'):['',m];if(PQ[l])h+=`<a class="btn s" ${st} href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PQ[l])}">🅿️ ${l}</a>`;h+=`<span class="btn s p" onclick="event.stopPropagation();cp('${c}')">${l&&!PQ[l]?l+' ':''}Mapcode ${c}</span>`});
 if(x[6])h+=`<a class="btn s g" ${st} href="${x[6][1]}">${x[6][0]}</a>`;
 const k=S.day+'-'+x[1];
@@ -146,18 +160,20 @@ if(x[2]==='景點')h+=`<a class="btn s g" ${st} href="https://www.google.com/sea
 if(x[1].includes('&LOCALS'))h+=`<a class="btn s" ${st} href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('&LOCALS 大濠公園')}">📍 &LOCALS 地圖</a>`;
 h+=`<span class="btn s p" onclick="event.stopPropagation();openAdd(${S.day},${DAYS[S.day].i.indexOf(x)})">＋記一筆</span>`;
 return h+'</div>'}
-let S={tab:0,day:0,f:'全部',open:null,form:null,rate:LS('rate',0.21),E:LS('E',[]),rooms:LS('rooms',['房間A','房間B','房間C','房間D','房間E']),ra:LS('ra',{}),cars:LS('cars',['車1','車2']),ca:LS('ca',{}),ck:LS('ck',{}),sv:LS('sv',[]),likes:LS('likes',{}),fav:LS('fav',{}),extra:LS('extra',[]),dn:LS('dn',{}),ph:LS('ph',{}),fav_only:false,cat:'全部',loc:'全部'};
+let S={tab:0,day:0,f:'全部',open:null,form:null,rate:LS('rate',0.21),E:LS('E',[]).map((e,i)=>e.id?e:Object.assign(e,{id:'L'+i,t:e.t||i})),rform:null,del:null,PE:LS('pe',[]),delp:null,rooms:LS('rooms',['房間A','房間B','房間C','房間D','房間E']),ra:LS('ra',{}),cars:LS('cars',['車1','車2']),ca:LS('ca',{}),ck:LS('ck',{}),sv:LS('sv',[]),likes:LS('likes',{}),fav:LS('fav',{}),extra:LS('extra',[]),dn:LS('dn',{}),ph:LS('ph',{}),fav_only:false,cat:'全部',loc:'全部'};
 const $m=document.getElementById('m');
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clean=t=>String(t||'').replace(/['"<>&\\`$]/g,'').trim().slice(0,60);
 const yen=n=>'¥'+Math.round(n).toLocaleString(),ntd=n=>'NT$'+Math.round(n).toLocaleString();
 const tw=e=>e.a*(e.c==='JPY'?S.rate:1);
 function go(t,d){S.tab=t;if(d!==undefined)S.day=d;draw();scrollTo(0,0)}
-function clock(){const f=z=>new Date().toLocaleTimeString('zh-TW',{timeZone:z,hour:'2-digit',minute:'2-digit',hour12:false});document.getElementById('clk').textContent='日本 '+f('Asia/Tokyo')+'（台灣 '+f('Asia/Taipei')+'）'}
+function clock(){const f=z=>new Date().toLocaleTimeString('zh-TW',{timeZone:z,hour:'2-digit',minute:'2-digit',hour12:false});{const e=document.getElementById('cd');if(e)e.innerHTML=cdHtml()}document.getElementById('clk').textContent='日本 '+f('Asia/Tokyo')+'（台灣 '+f('Asia/Taipei')+'）'}
 function nav(){document.getElementById('nav').innerHTML=TABS.map((t,i)=>`<button class="${i===S.tab?'on':''}" onclick="go(${i})"><b>${t[0]}</b>${t[1]}</button>`).join('')}
 function boarding(k,fl,f,t,dt,at,fn,tn,fd,td,dur,note){return `<div class="c" style="padding:16px"><div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><span class="chip" style="font-size:15px;padding:4px 14px;margin:0">${k}</span><b style="font-size:20px">${fl}</b></div><div style="display:flex;justify-content:space-between;font-size:36px;font-weight:900;letter-spacing:1px"><span>${f}</span><span>${t}</span></div><div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:6px"><div><div style="font-size:34px;font-weight:800;color:#9b1c1c;line-height:1.2">${dt}</div><div class="sub">${fn}</div><div class="sub">${fd}</div></div><div style="text-align:center;padding-top:8px"><div style="font-size:24px">✈️</div><div class="sub">${dur}</div></div><div style="text-align:right"><div style="font-size:34px;font-weight:800;color:#9b1c1c;line-height:1.2">${at}</div><div class="sub">${tn}</div><div class="sub">${td}</div></div></div><div style="border-top:2px dashed #d9d3bf;margin:12px 0"></div><div style="font-size:16px">🧳 托運：1 件 × 23 公斤</div><div class="note" style="font-size:16px;border:0;border-radius:18px;background:#fbf3df;margin-top:10px">🕐 ${note}</div></div>`}
 function home(){const dl=Math.ceil((START-new Date())/864e5);
 return `<div class="c" style="background:#cfe9f3;padding:0;overflow:hidden"><svg viewBox="0 0 360 190" width="100%" style="display:block" role="img" aria-label="別府溫泉、湯布院與太宰府梅花插畫"><rect width="360" height="190" fill="#cfe9f3"/><circle cx="48" cy="38" r="17" fill="#FFD66B" stroke="#2C221E" stroke-width="3"/><g stroke="#2C221E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M10 150 L66 78 L88 96 L122 62 L186 150Z" fill="#8fbf9a"/><path d="M104 80 L122 62 L132 74 L120 72Z" fill="#fff" stroke-width="2"/><rect y="150" width="360" height="40" fill="#4E8F5B"/><ellipse cx="96" cy="160" rx="78" ry="11" fill="#9fd3e6"/><path d="M40 156 q16-8 32 0 M84 162 q16-8 32 0" fill="none" stroke="#fff" stroke-width="2.5"/><rect x="150" y="146" width="92" height="34" rx="10" fill="#c98a5b"/><ellipse cx="196" cy="148" rx="40" ry="8" fill="#7fc8e8"/><path d="M176 140 q-9-12 0-22 q9-10 0-20 M196 140 q-9-14 0-26 q9-12 0-24 M216 140 q-9-12 0-22 q9-10 0-20" fill="none" stroke="#fff" stroke-width="5"/><path d="M302 180 Q296 146 312 112" fill="none" stroke="#6b4426" stroke-width="9"/><path d="M308 128 Q330 108 346 90 M304 142 Q284 124 268 114 M312 114 Q322 96 318 80" fill="none" stroke="#6b4426" stroke-width="5"/></g><g stroke="#2C221E" stroke-width="2"><g fill="#F59A8B"><circle cx="346" cy="90" r="8"/><circle cx="334" cy="102" r="7"/><circle cx="318" cy="80" r="8"/><circle cx="268" cy="114" r="8"/><circle cx="282" cy="124" r="7"/><circle cx="322" cy="118" r="7"/><circle cx="300" cy="104" r="6"/></g><g fill="#FFD66B"><circle cx="346" cy="90" r="2.5"/><circle cx="334" cy="102" r="2.5"/><circle cx="318" cy="80" r="2.5"/><circle cx="268" cy="114" r="2.5"/><circle cx="282" cy="124" r="2.5"/><circle cx="322" cy="118" r="2.5"/><circle cx="300" cy="104" r="2.5"/></g></g><g fill="#F59A8B"><circle cx="262" cy="150" r="3"/><circle cx="276" cy="162" r="3"/><circle cx="330" cy="156" r="3"/></g></svg></div>
 <div class="c"><div class="sub">KYUSHU・WINTER 2027</div><h2>九州冬日家族旅行</h2><div class="sub">2027/02/19（五）– 02/24（三）</div><div class="grid4" style="margin-top:8px"><div><b>6</b>天</div><div><b>4</b>座城市</div><div><b>2</b>晚溫泉</div><div><b>10</b>位家人</div></div></div>
-<div class="c"><div class="big">${dl>0?`距離出發還有 ${dl} 天 🧳`:dl===0?'今天出發！🛫':'旅程進行中 / 已結束'}</div><p>福岡吃喝逛，再自駕到別府泡湯、看動物，最後回太宰府祈福。十個人，一起慢慢玩。</p><button class="btn p" onclick="go(5)">🛂 出發前準備</button><button class="btn g" onclick="go(5)">✅ 行前清單</button><button class="btn" onclick="go(1,0)">📅 完整行程</button></div>
+<div class="c"><div id="cd">${cdHtml()}</div><p>福岡吃喝逛，再自駕到別府泡湯、看動物，最後回太宰府祈福。十個人，一起慢慢玩。</p><button class="btn p" onclick="go(5)">🛂 出發前準備</button><button class="btn g" onclick="go(5)">✅ 行前清單</button><button class="btn" onclick="go(1,0)">📅 完整行程</button></div>
 ${boarding('去程','中華航空 CI110','TPE','FUK','06:50','10:00','桃園國際機場','福岡機場','02/19（五）','02/19（五）','約 2 小時 10 分','04:50 桃園機場第二航廈集合，起飛前 2 小時報到')}
 ${boarding('回程','中華航空 CI117','FUK','TPE','20:35','22:20','福岡機場','桃園國際機場','02/24（三）','02/24（三）','約 2 小時 45 分','18:35 福岡機場集合，起飛前 2 小時報到')}`}
 function itin(){const D=DAYS[S.day],cats=['全部','景點','用餐','購物','交通','住宿'];
@@ -165,7 +181,7 @@ const items=D.i.filter(x=>S.f==='全部'||x[2]===S.f);const sum=D.i.reduce((a,x)
 return wxbar()+`<div class="row">${DAYS.map((x,i)=>`<button class="btn ${i===S.day?'on':''}" onclick="S.day=${i};S.f='全部';draw()">Day ${i+1}</button>`).join('')}</div>
 <div class="c"><div class="sub">${D.d}</div><h2>${D.t}</h2><div>${D.s}</div><div class="dash">👕 今日 Dress Code：${D.dc}</div></div>
 <div class="row">${cats.map(c=>`<button class="btn ${S.f===c?'on':''}" onclick="S.f='${c}';draw()">${c}</button>`).join('')}</div>
-${items.map(x=>{const k=S.day+'-'+x[0];return legHtml(x)+`<div class="tl"><div class="t"><span class="ts">${x[0].split('-')[0]}</span>${x[0].includes('-')?`<br><span class="te">${x[0].split('-')[1]}</span>`:''}</div><div class="c" style="${S.dn[S.day+'-'+x[1]]?'opacity:.6':''}" onclick="S.open=S.open==='${k}'?null:'${k}';draw()">${dnT(x)}<b>${x[1]}</b>${x[2]==='交通'&&x[0].length<6?'':''}${/預約|集合|報到/.test(x[1]+x[3])?'<span class="tag r">集合</span>':''}${x[4]?`<span class="tag m">💰 約${yen(x[4])}</span>`:''}${lk(x)}${S.open===k?`${noteHtml(x[3])}`:''}</div></div>`}).join('')||'<div class="sub">此分類沒有項目</div>'}
+${items.map(x=>{const k=S.day+'-'+x[0];return legHtml(x)+`<div class="tl"><div class="t"><span class="ts">${x[0].split('-')[0]}</span>${x[0].includes('-')?`<br><span class="te">${x[0].split('-')[1]}</span>`:''}</div><div class="c" style="${S.dn[S.day+'-'+x[1]]?'opacity:.6':''}" onclick="S.open=S.open==='${k}'?null:'${k}';draw()">${dnT(x)}<b>${x[1]}</b>${x[2]==='交通'&&x[0].length<6?'':''}${x[7]?'<span class="tag r">集合</span>':''}${x[4]?`<span class="tag m">💰 約${yen(x[4])}</span>`:''}${lk(x)}${S.open===k?`${noteHtml(x[3])}`:''}</div></div>`}).join('')||'<div class="sub">此分類沒有項目</div>'}
 <div class="note">💡 旅人提醒：${D.tip}</div>
 <div class="c" style="margin-top:12px"><h3>今日花費</h3><div>預估每人：<b>${yen(sum)}</b>（約 ${ntd(sum*S.rate)}）</div><div>實際全團：<b>${ntd(act)}</b></div><div>平均每人：<b>${ntd(act/10)}</b></div><button class="btn p" onclick="S.form=nf({day:S.day});draw()">＋記其他花費</button><button class="btn" onclick="go(2)">看全部花費</button></div>${formHtml()}
 <div style="display:flex;justify-content:space-between"><button class="btn" ${S.day?'':'disabled style="opacity:.4"'} onclick="S.day--;S.f='全部';draw();scrollTo(0,0)">← 前一天</button><button class="btn" ${S.day<DAYS.length-1?'':'disabled style="opacity:.4"'} onclick="S.day++;S.f='全部';draw();scrollTo(0,0)">下一天 →</button></div>`}
@@ -176,14 +192,17 @@ const adv=MEM.map((_,i)=>S.E.filter(e=>!e.pool&&e.p===i).reduce((a,e)=>a+tw(e),0
 const kc=['交通','門票・體驗','餐飲','其他'];
 const form=formHtml();
 return `<div class="c"><div class="sub">全團總花費</div><div class="big">${ntd(tot)}</div><div class="sub" style="text-align:center">平均每人 ${ntd(per)}</div><div style="margin-top:8px">匯率 1 日幣 = <input type="number" step="0.001" value="${S.rate}" style="width:80px;display:inline" onchange="S.rate=+this.value||.21;SV('rate',S.rate);draw()"> 台幣</div><button class="btn" onclick="S.form=nf();draw()">＋ 新增花費</button></div>${form}
-<div class="c"><h3>🐷 公積金帳本</h3><div class="sub">每人預繳 NT$${POOL.toLocaleString()} × 7 人（樂、宸、碩免繳；總務：M）</div><div>總收 <b>${ntd(pt)}</b>｜已花 ${pe.length} 筆 <b>${ntd(ps)}</b></div><div class="bar"><i style="width:${Math.min(100,ps/pt*100)}%"></i></div><div>剩餘 <b>${ntd(rem)}</b>｜若現在結束每人可退回 <b>${ntd(rem/PAY.length)}</b></div>${pe.map(e=>`<div class="ck"><span style="flex:1">${e.n}（${e.k}）</span><b>${ntd(tw(e))}</b></div>`).join('')}<button class="btn p" onclick="S.form=nf({pool:1});draw()">＋ 記一筆公積金花費</button></div>
+${peHtml()}<div class="c"><h3>🐷 公積金帳本</h3><div class="sub">每人預繳 NT$${POOL.toLocaleString()} × 7 人（樂、宸、碩免繳；總務：M）</div><div>總收 <b>${ntd(pt)}</b>｜已花 ${pe.length} 筆 <b>${ntd(ps)}</b></div><div class="bar"><i style="width:${Math.min(100,ps/pt*100)}%"></i></div><div>剩餘 <b>${ntd(rem)}</b>｜若現在結束每人可退回 <b>${ntd(rem/PAY.length)}</b></div>${pe.map(e=>`<div class="ck"><span style="flex:1">${esc(e.n)}（${esc(e.k)}）</span><b>${ntd(tw(e))}</b></div>`).join('')}<button class="btn p" onclick="S.form=nf({pool:1});draw()">＋ 記一筆公積金花費</button></div>
 <div class="c"><h3>成員結算</h3><table><tr><th>成員</th><th>先墊</th><th>應負擔</th><th>最終</th></tr>${MEM.map((m,i)=>{const f=(PAY.includes(i)?POOL:0)+adv[i]-shr[i];return `<tr><td>${m}</td><td>${Math.round(adv[i]).toLocaleString()}</td><td>${Math.round(shr[i]).toLocaleString()}</td><td style="color:${f>=0?'#2e7d32':'#c0392b'};font-weight:800">${f>=0?'退 ':'補 '}${Math.abs(Math.round(f)).toLocaleString()}</td></tr>`}).join('')}</table><div class="sub">最終 = 預繳公積金 + 先墊 − 應負擔（依各筆「分給誰」計算，NT$）</div></div>
-<div class="c"><h3>分類明細</h3>${kc.map(k=>{const l=S.E.map((e,i)=>[e,i]).filter(x=>x[0].k===k);return `<div><b>${k}</b>　${ntd(l.reduce((a,x)=>a+tw(x[0]),0))}</div>${l.map(([e,i])=>`<div class="ck"><span style="flex:1">${e.n}${e.pool?'（公）':''}<span class="sub"> ${e.day!=null?'D'+(e.day+1):''}${e.sp&&e.sp.length<10?'・'+e.sp.length+'人分':''}</span></span>${e.c==='JPY'?yen(e.a)+' ≈ ':''}${ntd(tw(e))}<button class="btn" onclick="delE(${i})">✕</button></div>`).join('')}`}).join('')}</div>`}
+<div class="c"><h3>分類明細</h3>${kc.map(k=>{const l=S.E.map((e,i)=>[e,i]).filter(x=>x[0].k===k);return `<div><b>${k}</b>　${ntd(l.reduce((a,x)=>a+tw(x[0]),0))}</div>${l.map(([e,i])=>`<div class="ck"><span style="flex:1">${esc(e.n)}${e.pool?'（公）':''}<span class="sub"> ${e.day!=null?'D'+(e.day+1):''}${e.sp&&e.sp.length<10?'・'+e.sp.length+'人分':''}</span></span>${e.c==='JPY'?yen(e.a)+' ≈ ':''}${ntd(tw(e))}${S.del===e.id?`<button class="btn p" onclick="delE('${esc(e.id)}')">確定刪除</button><button class="btn" onclick="S.del=null;draw()">取消</button>`:`<button class="btn" onclick="S.del='${esc(e.id)}';draw()">✕</button>`}</div>`).join('')}`}).join('')}</div>`}
 const KM={'用餐':'餐飲','景點':'門票・體驗','交通':'交通'};
 const ALL=[0,1,2,3,4,5,6,7,8,9];
 function openAdd(d,i){const x=DAYS[d].i[i];S.form=nf({day:d,it:x[1],n:cn(x[1]),a:x[4]||'',k:KM[x[2]]||'其他'});S.modal=1;draw()}
-function nf(o){return Object.assign({n:'',a:'',c:'JPY',p:2,k:'其他',pool:0,day:null,it:'',sp:ALL.slice()},o||{})}
+function nf(o){return Object.assign({n:'',a:'',c:'JPY',p:2,k:'其他',pool:0,day:null,it:'',sp:ALL.slice(),me:0},o||{})}
 function sy(){const F=S.form,g=id=>document.getElementById(id);if(!F)return;if(g('fn'))F.n=g('fn').value;if(g('fa'))F.a=g('fa').value;if(g('fk'))F.k=g('fk').value}
+function setMode(m){sy();const F=S.form;F.pool=m==='pool'?1:0;F.me=m==='me'?1:0;draw()}
+function delPE(id){S.PE=S.PE.filter(e=>e.id!==id);S.delp=null;SV('pe',S.PE);draw()}
+function peHtml(){const tot=S.PE.reduce((a,e)=>a+tw(e),0);return `<div class="c"><h3>🙋 個人記帳</h3><div class="sub">只存在這支手機，不同步、不計入全團結算</div><div>我的花費合計 <b>${ntd(tot)}</b></div>${S.PE.map(e=>`<div class="ck"><span style="flex:1">${esc(e.n)}<span class="sub"> ${e.day!=null?'D'+(e.day+1):''}・${esc(e.k)}</span></span>${e.c==='JPY'?yen(e.a)+' ≈ ':''}${ntd(tw(e))}${S.delp===e.id?`<button class="btn p" onclick="delPE('${esc(e.id)}')">確定刪除</button><button class="btn" onclick="S.delp=null;draw()">取消</button>`:`<button class="btn" onclick="S.delp='${esc(e.id)}';draw()">✕</button>`}</div>`).join('')}<button class="btn p" onclick="S.form=nf({me:1});draw()">＋ 記一筆個人花費</button></div>`}
 function fset(k,v){sy();S.form[k]=v;draw()}
 function tgl(i){sy();const sp=S.form.sp,j=sp.indexOf(i);j<0?sp.push(i):sp.splice(j,1);draw()}
 function spAll(b){sy();S.form.sp=b?ALL.slice():[];draw()}
@@ -191,24 +210,28 @@ function fday(d){sy();S.form.day=d===''?null:+d;S.form.it='';draw()}
 function fit(v){sy();const F=S.form;if(v===''){F.it='';draw();return}const x=DAYS[F.day].i[+v];F.it=x[1];F.n=x[1].replace(/^[^\p{L}\p{N}&]+/u,'');if(x[4])F.a=x[4];F.k=KM[x[2]]||'其他';draw()}
 const ch=(on,f,t)=>`<span class="chip" style="cursor:pointer;background:${on?'var(--yel)':'#fff'};font-weight:${on?800:500}" onclick="${f}">${t}</span>`;
 function formHtml(m){const F=S.form;if(!F||(S.modal&&!m))return '';const its=F.day!==null?DAYS[F.day].i:[];
-return `<div class="c"><h3>${F.pool?'記一筆公積金花費':'＋記其他花費'}</h3>
+return `<div class="c"><h3>${F.me?'記一筆個人花費':F.pool?'記一筆公積金花費':'＋記其他花費'}</h3>
 <div class="sub">哪一天</div><select onchange="fday(this.value)"><option value="">不指定</option>${DAYS.map((d,i)=>`<option value="${i}" ${F.day===i?'selected':''}>Day ${i+1}　${d.d}</option>`).join('')}</select>
 <div class="sub">哪個行程</div><select onchange="fit(this.value)" ${F.day===null?'disabled':''}><option value="">其他（不指定行程）</option>${its.map((x,i)=>`<option value="${i}" ${F.it===x[1]?'selected':''}>${x[0].split('-')[0]} ${x[1]}</option>`).join('')}</select>
-<div class="sub">項目</div><input id="fn" value="${F.n.replace(/"/g,'&quot;')}">
+<div class="sub">項目</div><input id="fn" value="${esc(F.n)}">
 <div class="sub">金額</div><input id="fa" type="number" inputmode="decimal" value="${F.a}">${ch(F.c==='JPY',"fset('c','JPY')",'日幣 ¥')}${ch(F.c==='TWD',"fset('c','TWD')",'台幣 NT$')}
 <div class="sub">類別</div><select id="fk">${['交通','門票・體驗','餐飲','其他'].map(k=>`<option ${k===F.k?'selected':''}>${k}</option>`).join('')}</select>
-<div class="sub">付款方式</div>${ch(!F.pool,"fset('pool',0)",'個人先墊')}${ch(F.pool,"fset('pool',1)",'公積金')}
-${F.pool?'':`<div class="sub">誰先付的</div>${MEM.map((m,i)=>ch(F.p===i,`fset('p',${i})`,m)).join('')}`}
-<div class="sub">分給誰（${F.sp.length} 人）</div>${ch(F.sp.length===10,'spAll(1)','全選')}${ch(!F.sp.length,'spAll(0)','全不選')}${MEM.map((m,i)=>ch(F.sp.includes(i),`tgl(${i})`,m)).join('')}
-<div style="margin-top:8px"><button class="btn g" onclick="addE()">儲存</button><button class="btn" onclick="S.form=null;S.modal=0;draw()">取消</button></div></div>`}
-function addE(){sy();const F=S.form,n=F.n.trim(),a=+F.a;if(!n||!a){alert('請填寫項目名稱與金額');return}if(!F.sp.length){alert('請至少選一位分攤成員');return}S.E.push({n,a,c:F.c,p:F.p,k:F.k,pool:!!F.pool,day:F.day,it:F.it,sp:F.sp.slice()});SV('E',S.E);S.form=null;S.modal=0;draw()}
-function delE(i){if(confirm('刪除這筆花費？')){S.E.splice(i,1);SV('E',S.E);draw()}}
+<div class="sub">付款方式</div>${ch(!F.pool&&!F.me,"setMode('')",'個人先墊')}${ch(F.pool,"setMode('pool')",'公積金')}${ch(F.me,"setMode('me')",'🙋 個人花費（不同步）')}
+${F.pool||F.me?'':`<div class="sub">誰先付的</div>${MEM.map((m,i)=>ch(F.p===i,`fset('p',${i})`,m)).join('')}`}
+${F.me?'<div class="sub">個人花費只存在這支手機，不會同步給其他人，也不計入全團結算。</div>':`<div class="sub">分給誰（${F.sp.length} 人）</div>${ch(F.sp.length===10,'spAll(1)','全選')}${ch(!F.sp.length,'spAll(0)','全不選')}${MEM.map((m,i)=>ch(F.sp.includes(i),`tgl(${i})`,m)).join('')}`}
+${F.err?`<div class="warn" style="margin-top:8px">${F.err}</div>`:''}<div style="margin-top:8px"><button class="btn g" onclick="addE()">儲存</button><button class="btn" onclick="S.form=null;S.modal=0;draw()">取消</button></div></div>`}
+function addE(){sy();const F=S.form,n=F.n.trim(),a=+F.a;if(!n||!a){F.err='請填寫項目名稱與金額';draw();return}if(!F.me&&!F.sp.length){F.err='請至少選一位分攤成員';draw();return}
+const id='e'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),o={n:n.slice(0,60),a,c:F.c,p:F.p,k:F.k,pool:!!F.pool,day:F.day,it:F.it||'',sp:F.sp.slice(),t:Date.now()};
+if(F.me){S.PE.push({id,n:o.n,a,c:F.c,k:F.k,day:F.day,it:o.it,t:o.t});SV('pe',S.PE);S.form=null;S.modal=0;draw();return}
+if(DBH){DBH.doc('expenses/'+id).set(o).catch(()=>{})}else{S.E.push(Object.assign({id},o));SV('E',S.E)}
+S.form=null;S.modal=0;draw()}
+function delE(id){S.del=null;if(DBH){DBH.doc('expenses/'+id).delete().catch(()=>{})}else{S.E=S.E.filter(e=>e.id!==id);SV('E',S.E)}draw()}
 function grouper(key,list,ak,labelNone){const A=S[ak];const un=MEM.filter(m=>!A[m]);
 return `${un.length?`<div class="sub">${labelNone}：${un.map(m=>`<span class="chip">${m}</span>`).join('')}</div>`:''}${S[list].map(r=>`<div class="dash"><b>${r}</b><br>${MEM.filter(m=>A[m]===r).map(m=>`<span class="chip">${m}</span>`).join('')||'<span class="sub">尚無成員</span>'}</div>`).join('')}
 <details><summary class="btn">編輯</summary>${MEM.map(m=>`<div style="display:flex;gap:6px;align-items:center"><span style="width:56px">${m}</span><select onchange="S.${ak}['${m}']=this.value;SV('${ak}',S.${ak});draw()"><option value="">未分配</option>${S[list].map(r=>`<option ${A[m]===r?'selected':''}>${r}</option>`)}</select></div>`).join('')}<button class="btn" onclick="const n=prompt('新增名稱');if(n){S.${list}.push(n);SV('${list}',S.${list});draw()}">＋ 新增</button></details>`}
 const rooms=()=>grouper('r','rooms','ra','還沒分房成員');
 function stay(){const row=(a,b)=>`<div style="display:flex;gap:18px;margin:8px 0"><span class="sub" style="width:56px;flex:none;font-size:16px">${a}</span><b>${b}</b></div>`;
-const h=(n,dt,ci,co,ad,tel,extra,card,bl,rule)=>`<div class="c" style="padding:16px"><h3 style="font-size:21px">${n}</h3><div class="sub" style="font-size:15px">飯店・${dt}</div><div style="margin-top:10px">${row('入住',ci)}${row('退房',co)}${row('地址',ad)}${row('電話','<a href="tel:'+tel.replace(/[^+\d]/g,'')+'" style="color:inherit">'+tel+'</a>')}${extra||''}</div><div style="margin:10px 0 6px">🚕 搭計程車時把這段拿給司機看：</div><div style="border:2px dashed #e8cf7a;background:#fdf6e6;border-radius:18px;padding:14px"><div class="jp" style="text-align:left">${card}</div></div><ul style="padding-left:22px;margin:10px 0">${bl.map(b=>'<li>'+b+'</li>').join('')}</ul><div style="border-top:1.5px dotted #d9d3bf;margin:6px 0"></div><details><summary style="font-weight:800;padding:8px 0;cursor:pointer">🏠 住宿規定</summary><div class="note">${rule}</div></details><a class="btn" style="font-size:16px;padding:10px 20px;border-radius:20px;background:#fff;box-shadow:none" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(n+' '+ad)}">📍 導航</a></div>`;
+const h=(n,dt,ci,co,ad,tel,extra,card,bl,rule)=>`<div class="c" style="padding:16px"><h3 style="font-size:21px">${n}</h3><div class="sub" style="font-size:15px">飯店・${dt}</div><div style="margin-top:10px">${row('入住',ci)}${row('退房',co)}${row('地址',ad)}${row('電話','<a href="tel:'+tel.replace(/[^+\d]/g,'')+'" style="color:inherit">'+tel+'</a>')}${extra||''}</div><div style="margin:10px 0 6px">🚕 搭計程車時把這段拿給司機看：</div><div style="border:2px dashed #e8cf7a;background:#fdf6e6;border-radius:18px;padding:14px"><div class="jp" style="text-align:left">${card}</div></div><ul style="padding-left:22px;margin:10px 0">${bl.map(b=>'<li>'+b+'</li>').join('')}</ul><a class="btn" style="font-size:16px;padding:10px 20px;border-radius:20px;background:#fff;box-shadow:none" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(n+' '+ad)}">📍 導航</a></div>`;
 return h('&Here FUKUOKA HAKATA','02/19–02/22（3 晚）','15:00 之後','11:00 之前','日本福岡県福岡市博多区祇園町4-59','+81 3 6674 2200',row('預約單號','5612.089.125'),'博多駅近くの「&Here FUKUOKA HAKATA」までお願いします。',['2/19 先寄放行李再出發','2/22 退房後取車自駕前往別府'],'2/19 先寄放行李；2/22 退房後取車。退房前確認隨身物品與充電器。')+h('別府温泉 杉乃井ホテル','02/22–02/24（2 晚）','15:00 之後','11:00 之前','〒874-0822 大分県別府市観海寺1','+81 977-78-8888','','別府の「杉乃井ホテル」までお願いします。',['館內 Aqua Garden 11:00–22:00，穿泳衣使用','2/24 退房後還車、前往福岡機場'],'館內 Aqua Garden 11:00–22:00，穿泳衣使用。2/24 退房後還車、前往福岡機場。')}
 function contact(){const T=(n,t,l)=>`<div class="c"><b>${n}</b><br><a class="btn g" href="tel:${t}">📞 撥打 ${l}</a></div>`;
 return T('&Here FUKUOKA HAKATA','+81366742200','+81 3 6674 2200')+T('杉乃井ホテル','+81977788888','+81 977-78-8888')+`<div class="c"><h3>🆘 緊急電話</h3><a class="btn p" href="tel:110">報警 110</a><a class="btn p" href="tel:119">救護・消防 119</a><a class="btn" href="tel:+810503816-2787">日本觀光局熱線</a><a class="btn" href="tel:+886800085095">外交部急難救助</a><div class="sub">日本觀光局熱線 050-3816-2787（24 小時）；外交部 +886-800-085-095</div></div>
@@ -220,15 +243,28 @@ return `<div class="c"><h3>🛂 入境前準備</h3><div>1. 申請 Visit Japan W
 <div class="c"><h3>💴 日幣換算器</h3><input id="jy" type="number" inputmode="decimal" placeholder="日幣 ¥" oninput="tx.value=(jy.value*S.rate).toFixed(0)"><input id="tx" type="number" inputmode="decimal" placeholder="台幣 NT$" oninput="jy.value=(tx.value/S.rate).toFixed(0)"><div class="sub">目前匯率 1 日幣 = ${S.rate} 台幣（可在花費頁修改）</div></div>
 <div class="c"><h3>🗣️ 實用日語</h3>${PH.map(g=>`<b>${g[0]}</b>${g[1].map(p=>`<div class="dash">${p[0]}<br><b style="font-size:17px">${p[1]}</b><div class="sub">${p[2]}</div></div>`).join('')}`).join('')}</div>`}
 function phs(inp,k){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),m=Math.min(1,200/Math.max(im.width,im.height));c.width=im.width*m;c.height=im.height*m;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.ph[k]=c.toDataURL('image/jpeg',.7);SV('ph',S.ph);draw()};im.src=r.result};r.readAsDataURL(f)}
-function souvRow(x){const k='s'+x[0],ph=S.ph[k];return `<div class="ck" style="align-items:flex-start"><span style="flex:1"><b>${x[0]}</b><br><span class="sub">📍 ${x[2]}${x[3]?'<br>'+x[3]:''}</span><br>${x[4]?`<a class="btn s" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x[3]?x[3]+' '+x[4]:x[4])}">📍 地圖</a>`:''}</span><button class="btn" onclick="S.fav['${k}']=!S.fav['${k}'];SV('fav',S.fav);draw()">${S.fav[k]?'♥':'♡'}</button></div>`}
+function souvRow(x){const k='s'+x[0],ph=S.ph[k];return `<div class="ck" style="align-items:flex-start"><span style="flex:1"><b>${esc(x[0])}</b><br><span class="sub">📍 ${esc(x[2])}${x[3]?'<br>'+x[3]:''}</span><br>${x[4]?`<a class="btn s" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x[3]?x[3]+' '+x[4]:x[4])}">📍 地圖</a>`:''}</span><button class="btn" onclick="S.fav['${k}']=!S.fav['${k}'];SV('fav',S.fav);draw()">${S.fav[k]?'♥':'♡'}</button></div>`}
+function syr(){const R=S.rform,g=id=>document.getElementById(id);if(!R)return;if(g('rn'))R.n=g('rn').value;if(g('rl'))R.l=g('rl').value}
+function rset(c){syr();S.rform.c=c;draw()}
+function addRec(){syr();const R=S.rform,n=clean(R.n),l=clean(R.l)||'福岡';if(!n){R.err='請填寫名稱';draw();return}const id='r'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+if(DBH){DBH.doc('recs/'+id).set({n,c:R.c,l,t:Date.now()}).catch(()=>{})}else{S.extra.push([n,R.c,l,'','',id]);SV('extra',S.extra)}S.rform=null;draw()}
+function recFormHtml(){const R=S.rform;return `<div class="c"><h3>＋新增推薦</h3><div class="sub">名稱</div><input id="rn" value="${esc(R.n)}"><div class="sub">購買地點</div><input id="rl" value="${esc(R.l)}"><div class="sub">分類</div>${['零食甜點','藥妝','質感小物'].map(c=>ch(R.c===c,`rset('${c}')`,c)).join('')}${R.err?`<div class="warn" style="margin-top:8px">${R.err}</div>`:''}<div style="margin-top:8px"><button class="btn g" onclick="addRec()">儲存</button><button class="btn" onclick="S.rform=null;draw()">取消</button></div></div>`}
 function rec(){const all=[...SOUV,...S.extra],cats=['全部','零食甜點','藥妝','質感小物'],locs=['全部',...new Set(all.map(x=>x[2]))];
 const sh=c=>all.filter(x=>x[1]===c&&(S.loc==='全部'||x[2]===S.loc)&&(!S.fav_only||S.fav['s'+x[0]]));
 return `<div class="warn">⚠️ 海關紅線：肉製品不能帶回台灣！</div>
-<div class="c"><h3>🎁 伴手禮推薦</h3><select onchange="S.loc=this.value;draw()">${locs.map(l=>`<option ${l===S.loc?'selected':''}>${l}</option>`)}</select><button class="btn ${S.fav_only?'p':''}" onclick="S.fav_only=!S.fav_only;draw()">♡ 只看我的清單</button><button class="btn" onclick="const n=prompt('名稱');if(!n)return;const c=prompt('分類：零食甜點／藥妝／質感小物','零食甜點');const l=prompt('購買地點','福岡');S.extra.push([n,['藥妝','質感小物'].includes(c)?c:'零食甜點',l||'福岡']);SV('extra',S.extra);draw()">＋ 新增推薦</button>
+<div class="c"><h3>🎁 伴手禮推薦</h3><select onchange="S.loc=this.value;draw()">${locs.map(l=>`<option ${l===S.loc?'selected':''}>${l}</option>`)}</select><button class="btn ${S.fav_only?'p':''}" onclick="S.fav_only=!S.fav_only;draw()">♡ 只看我的清單</button><button class="btn" onclick="S.rform={n:'',c:'零食甜點',l:'',err:''};draw()">＋ 新增推薦</button>
 ${cats.slice(1).map(c=>`<details open><summary><b>${c}</b>（${sh(c).length}）</summary>${sh(c).map(souvRow).join('')}</details>`).join('')}</div>
 <div class="c"><h3>🍜 美食推薦</h3>${['福岡','別府'].map(r=>`<b>${r}</b>${FOOD.filter(x=>x[0]===r).map(x=>`<div class="dash"><b>${x[1]}</b><span class="sub">　推薦人：${x[2]}</span><div>${x[3]}</div><button class="btn" onclick="S.likes['${x[1]}']=(S.likes['${x[1]}']||0)+1;SV('likes',S.likes);draw()">👍 ${S.likes[x[1]]||0}</button><button class="btn" onclick="S.fav['f${x[1]}']=!S.fav['f${x[1]}'];SV('fav',S.fav);draw()">${S.fav['f'+x[1]]?'♥':'♡'}</button><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x[1])}">📍 導航</a></div>`).join('')}`).join('')}</div>`}
-function draw(){nav();$m.innerHTML=`<div class="pg">${[home,itin,costs,stay,contact,lst,rec][S.tab]()}</div>${S.form&&S.modal?`<div id="ov" onclick="if(event.target===this){S.form=null;S.modal=0;draw()}"><div class="mod">${formHtml(1)}</div></div>`:''}`}
+function draw(){nav();$m.innerHTML=`<div class="pg">${[home,itin,costs,stay,contact,lst,rec][S.tab]()}</div>${S.form&&S.modal?`<div id="ov" onclick="if(event.target===this){S.form=null;S.modal=0;draw()}"><div class="mod">${formHtml(1)}</div></div>`:''}${S.rform?`<div id="ov" onclick="if(event.target===this){S.rform=null;draw()}"><div class="mod">${recFormHtml()}</div></div>`:''}`}
 function hashAdd(){const m=location.hash.match(/^#add=(.+)$/);if(!m)return;try{const o=JSON.parse(decodeURIComponent(m[1]));S.tab=2;S.day=o.d;S.form=nf({day:o.d,it:o.i,n:cn(o.i),a:o.a||'',k:o.k});history.replaceState(null,'',location.href.split('#')[0])}catch(e){}}
-window.addEventListener('storage',e=>{if(e.key&&!e.key.startsWith('kh_'))return;S.E=LS('E',[]);S.dn=LS('dn',{});S.fav=LS('fav',{});S.ck=LS('ck',{});S.ph=LS('ph',{});S.extra=LS('extra',[]);S.likes=LS('likes',{});S.rate=LS('rate',0.21);if(!S.form)draw()});
-hashAdd();draw();lw();clock();setInterval(clock,20000);
+window.addEventListener('storage',e=>{if(e.key&&!e.key.startsWith('kh_'))return;if(!DBH){S.E=LS('E',[]);S.extra=LS('extra',[])}S.dn=LS('dn',{});S.fav=LS('fav',{});S.ck=LS('ck',{});S.ph=LS('ph',{});S.likes=LS('likes',{});S.rate=LS('rate',0.21);if(!S.form)draw()});
+let DBH=null;
+function initDb(){if(!window.claude||!claude.use)return;claude.use('db').then(d=>{if(!d)return;DBH=d;S.E=[];S.extra=[];const again=()=>{if(!S.form&&!S.rform)draw()};
+d.collection('expenses').onSnapshot(sn=>{S.E=sn.docs.map(x=>Object.assign({},x.data(),{id:x.id})).sort((a,b)=>(a.t||0)-(b.t||0));again()},()=>{});
+d.collection('recs').onSnapshot(sn=>{S.extra=sn.docs.map(x=>{const v=x.data();return [clean(v.n),['零食甜點','藥妝','質感小物'].includes(v.c)?v.c:'零食甜點',clean(v.l)||'福岡','','',x.id,v.t||0]}).filter(x=>x[0]).sort((a,b)=>a[6]-b[6]);again()},()=>{})}).catch(()=>{})}
+function start(){hashAdd();draw();lw();lc();clock();initDb();setInterval(clock,1000);setInterval(lc,600000);setInterval(lw,1800000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){lc();lw();clock()}})}
+function chk(){const v=document.getElementById('pw').value;if(btoa(v)==='MDMyOA=='){try{localStorage.setItem('kh_ok','1')}catch(e){}document.getElementById('lockv').remove();start()}else{document.getElementById('pe').textContent='密碼不正確，請再試一次';document.getElementById('pw').value=''}}
+function boot(){let ok=false;try{ok=localStorage.getItem('kh_ok')==='1'}catch(e){}if(ok){start();return}
+const d=document.createElement('div');d.id='lockv';d.style.cssText='position:fixed;inset:0;z-index:99;background:#FAF7F0;display:flex;align-items:center;justify-content:center;padding:24px';d.innerHTML='<div class="c" style="width:100%;max-width:360px;text-align:center"><div style="font-size:44px">🔒</div><h2>九州 6 日家族旅遊手冊</h2><div class="sub">請輸入密碼</div><input id="pw" type="password" inputmode="numeric" autocomplete="off" onkeydown="if(event.key===\'Enter\')chk()"><button class="btn g" onclick="chk()">進入</button><div id="pe" class="sub" style="color:#c0392b;min-height:20px"></div></div>';document.body.appendChild(d)}
+boot();
 </script></body></html>
