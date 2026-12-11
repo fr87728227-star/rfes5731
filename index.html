@@ -52,6 +52,8 @@ input,select{font:inherit;font-size:16px;border:2px solid var(--ink);border-radi
 <script>
 const LS=(k,d)=>{try{const v=localStorage.getItem('kh_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}};
 const SV=(k,v)=>{try{localStorage.setItem('kh_'+k,JSON.stringify(v))}catch(e){}};
+// ☁️ 即時同步：填入 Firebase Realtime Database 網址（例：https://xxxx-default-rtdb.asia-southeast1.firebasedatabase.app），上傳 GitHub 後所有人共用花費與推薦
+const SYNC_URL='https://hakata-f1db4-default-rtdb.asia-southeast1.firebasedatabase.app';
 const MEM=['爸','媽','M','K','樂','鐘','儒','宸','碩','傑'],PAY=[0,1,2,3,5,6,9];
 const TABS=[['🏠','首頁'],['🗓️','行程'],['💰','花費'],['🏨','住宿'],['📞','聯絡'],['✅','清單'],['⭐','推薦']];
 const POOL=8000,START=new Date('2027-02-19T00:00:00+09:00');
@@ -241,7 +243,7 @@ return `<div class="c"><h3>🛂 入境前準備</h3><div>1. 申請 Visit Japan W
 <div class="c"><h3>🧳 行李打包（${dn}/${tot}）</h3>${PACK.map(p=>`<label class="ck ${S.ck[p]?'d':''}"><input type="checkbox" ${S.ck[p]?'checked':''} onchange="S.ck['${p}']=this.checked;SV('ck',S.ck);draw()"><span>${p}</span></label>`).join('')}</div>
 <div class="c"><h3>👕 Dress Code 一覽</h3>${DAYS.map((d,i)=>`<div class="ck"><b>Day ${i+1}</b><span style="margin-left:6px">${d.dc}</span></div>`).join('')}<div class="note">&Here FUKUOKA HAKATA 預約單號：<b>5612.089.125</b><br>其他預約（Kirby Café、租車、新三浦等）請自行補充</div></div>
 <div class="c"><h3>💴 日幣換算器</h3><input id="jy" type="number" inputmode="decimal" placeholder="日幣 ¥" oninput="tx.value=(jy.value*S.rate).toFixed(0)"><input id="tx" type="number" inputmode="decimal" placeholder="台幣 NT$" oninput="jy.value=(tx.value/S.rate).toFixed(0)"><div class="sub">目前匯率 1 日幣 = ${S.rate} 台幣（可在花費頁修改）</div></div>
-<div class="c"><h3>🗣️ 實用日語</h3>${PH.map(g=>`<b>${g[0]}</b>${g[1].map(p=>`<div class="dash">${p[0]}<br><b style="font-size:17px">${p[1]}</b><div class="sub">${p[2]}</div></div>`).join('')}`).join('')}</div>`}
+<div class="c"><h3>🗣️ 實用日語</h3>${PH.map(g=>`<b>${g[0]}</b>${g[1].map(p=>`<div class="dash">${p[0]}<br><b style="font-size:17px">${p[1]}</b><div class="sub">${p[2]}</div></div>`).join('')}`).join('')}</div>${syncCard()}`}
 function phs(inp,k){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),m=Math.min(1,200/Math.max(im.width,im.height));c.width=im.width*m;c.height=im.height*m;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.ph[k]=c.toDataURL('image/jpeg',.7);SV('ph',S.ph);draw()};im.src=r.result};r.readAsDataURL(f)}
 function souvRow(x){const k='s'+x[0],ph=S.ph[k];return `<div class="ck" style="align-items:flex-start"><span style="flex:1"><b>${esc(x[0])}</b><br><span class="sub">📍 ${esc(x[2])}${x[3]?'<br>'+x[3]:''}</span><br>${x[4]?`<a class="btn s" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x[3]?x[3]+' '+x[4]:x[4])}">📍 地圖</a>`:''}</span><button class="btn" onclick="S.fav['${k}']=!S.fav['${k}'];SV('fav',S.fav);draw()">${S.fav[k]?'♥':'♡'}</button></div>`}
 function syr(){const R=S.rform,g=id=>document.getElementById(id);if(!R)return;if(g('rn'))R.n=g('rn').value;if(g('rl'))R.l=g('rl').value}
@@ -259,9 +261,19 @@ function draw(){nav();$m.innerHTML=`<div class="pg">${[home,itin,costs,stay,cont
 function hashAdd(){const m=location.hash.match(/^#add=(.+)$/);if(!m)return;try{const o=JSON.parse(decodeURIComponent(m[1]));S.tab=2;S.day=o.d;S.form=nf({day:o.d,it:o.i,n:cn(o.i),a:o.a||'',k:o.k});history.replaceState(null,'',location.href.split('#')[0])}catch(e){}}
 window.addEventListener('storage',e=>{if(e.key&&!e.key.startsWith('kh_'))return;if(!DBH){S.E=LS('E',[]);S.extra=LS('extra',[])}S.dn=LS('dn',{});S.fav=LS('fav',{});S.ck=LS('ck',{});S.ph=LS('ph',{});S.likes=LS('likes',{});S.rate=LS('rate',0.21);if(!S.form)draw()});
 let DBH=null;
-function initDb(){if(!window.claude||!claude.use)return;claude.use('db').then(d=>{if(!d)return;DBH=d;S.E=[];S.extra=[];const again=()=>{if(!S.form&&!S.rform)draw()};
+function fbAdapter(base){const u=p=>base+'/kyushu/'+p+'.json',subs={};
+const pull=async col=>{try{const r=await fetch(u(col));if(!r.ok)throw 0;const j=await r.json()||{};const docs=Object.keys(j).map(id=>({id,data:()=>j[id]}));(subs[col]||[]).forEach(cb=>cb({docs}));S.syncOk=1}catch(e){S.syncOk=0}};
+return {kind:'firebase',doc:path=>{const [c,id]=path.split('/');return {set:o=>fetch(u(c+'/'+id),{method:'PUT',body:JSON.stringify(o)}).then(()=>pull(c)),delete:()=>fetch(u(c+'/'+id),{method:'DELETE'}).then(()=>pull(c))}},collection:c=>({onSnapshot:cb=>{(subs[c]=subs[c]||[]).push(cb);pull(c);return()=>{}}}),poll:()=>Object.keys(subs).forEach(pull)}}
+function initDb(){const again=()=>{if(!S.form&&!S.rform)draw()};
+const go=d=>{DBH=d;S.E=[];S.extra=[];
 d.collection('expenses').onSnapshot(sn=>{S.E=sn.docs.map(x=>Object.assign({},x.data(),{id:x.id})).sort((a,b)=>(a.t||0)-(b.t||0));again()},()=>{});
-d.collection('recs').onSnapshot(sn=>{S.extra=sn.docs.map(x=>{const v=x.data();return [clean(v.n),['零食甜點','藥妝','質感小物'].includes(v.c)?v.c:'零食甜點',clean(v.l)||'福岡','','',x.id,v.t||0]}).filter(x=>x[0]).sort((a,b)=>a[6]-b[6]);again()},()=>{})}).catch(()=>{})}
+d.collection('recs').onSnapshot(sn=>{S.extra=sn.docs.map(x=>{const v=x.data();return [clean(v.n),['零食甜點','藥妝','質感小物'].includes(v.c)?v.c:'零食甜點',clean(v.l)||'福岡','','',x.id,v.t||0]}).filter(x=>x[0]).sort((a,b)=>a[6]-b[6]);again()},()=>{});
+if(d.poll){setInterval(d.poll,5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)d.poll()})}};
+const fb=()=>{const u=(SYNC_URL||LS('sync','')||'').trim().replace(/\/+$/,'');if(/^https:\/\//.test(u))go(fbAdapter(u))};
+if(window.claude&&claude.use){claude.use('db').then(d=>{d?go(d):fb()}).catch(fb)}else fb()}
+function saveSync(){const v=document.getElementById('sy').value.trim();SV('sync',v);location.reload()}
+function syncCard(){const on=DBH?(DBH.kind==='firebase'?'☁️ 已連線（Firebase），花費與推薦即時同步':'☁️ 已連線，花費與推薦即時同步'):'尚未啟用同步，目前資料只存在這支手機';
+return `<div class="c"><h3>☁️ 即時同步設定</h3><div>${on}</div><div class="sub" style="margin-top:6px">貼上 Firebase Realtime Database 網址後，所有人的「＋記一筆」與「新增推薦」會互相同步。也可以把網址直接填在檔案最上方的 SYNC_URL 再上傳 GitHub，就不用每個人設定。</div><input id="sy" placeholder="https://xxxx-default-rtdb.firebaseio.com" value="${esc(LS('sync',''))}"><button class="btn g" onclick="saveSync()">儲存並重新載入</button></div>`}
 function start(){hashAdd();draw();lw();lc();clock();initDb();setInterval(clock,1000);setInterval(lc,600000);setInterval(lw,1800000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){lc();lw();clock()}})}
 function chk(){const v=document.getElementById('pw').value;if(btoa(v)==='MDMyOA=='){try{localStorage.setItem('kh_ok','1')}catch(e){}document.getElementById('lockv').remove();start()}else{document.getElementById('pe').textContent='密碼不正確，請再試一次';document.getElementById('pw').value=''}}
 function boot(){let ok=false;try{ok=localStorage.getItem('kh_ok')==='1'}catch(e){}if(ok){start();return}
