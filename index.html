@@ -4,6 +4,14 @@
 <title>九州 6 日家族旅遊手冊</title>
 <meta name="claude:search" content="九州福岡、別府、由布院、太宰府六天家族自由行的手機版互動手冊。可看行程、航班、住宿、記錄與分攤花費、公積金結算、行前清單和伴手禮推薦，繪本風格，開啟需輸入密碼。類似旅遊行程 App。">
 <meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="九州旅遊手冊">
+<meta name="application-name" content="九州旅遊手冊">
+<meta name="theme-color" content="#FAF7F0">
+<link id="app-icon" rel="apple-touch-icon">
+<link id="fav-icon" rel="icon" type="image/png">
 <style>
 :root{--bg:#FAF7F0;--ink:#2C221E;--yel:#FFD66B;--pink:#F59A8B;--grn:#4E8F5B;--pale:#FFF3C9;--card:#fff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -46,7 +54,86 @@ input,select{font:inherit;font-size:16px;border:2px solid var(--ink);border-radi
 #ov{position:fixed;inset:0;background:rgba(44,34,30,.55);z-index:30;display:flex;align-items:center;justify-content:center;padding:14px}.mod{width:100%;max-width:520px;max-height:88vh;overflow:auto;border-radius:16px}.mod .c{margin:0}
 @media(prefers-reduced-motion:no-preference){.steam{animation:st 3s ease-in infinite}.steam:nth-child(2){animation-delay:1s}.steam:nth-child(3){animation-delay:2s}@keyframes st{0%{transform:translateY(6px);opacity:0}30%{opacity:1}100%{transform:translateY(-14px);opacity:0}}.petal{animation:pt 5s linear infinite}@keyframes pt{0%{transform:translate(0,-6px);opacity:0}15%{opacity:1}100%{transform:translate(-18px,50px);opacity:0}}.car{animation:dr 9s linear infinite}@keyframes dr{from{transform:translateX(-50px)}to{transform:translateX(400px)}}.train{animation:tr 16s linear infinite}@keyframes tr{from{transform:translateX(420px)}to{transform:translateX(-120px)}}.cloud{animation:cl 20s ease-in-out infinite alternate}@keyframes cl{to{transform:translateX(30px)}}.gundam{animation:gb 2.6s ease-in-out infinite alternate}@keyframes gb{to{transform:translateY(-2px)}}.bn{animation:bn .5s ease}@keyframes bn{0%{transform:scale(1)}30%{transform:scale(1.18) translateY(-5px)}60%{transform:scale(.94)}100%{transform:scale(1)}}}
 @media(prefers-reduced-motion:no-preference){.pg{animation:f .2s}@keyframes f{from{opacity:.4}}}
-</style></head><body>
+</style><script>
+(function(){
+  try {
+    var c = document.createElement('canvas');
+    c.width = 512; c.height = 512;
+    var g = c.getContext('2d');
+    // Background warm cream
+    g.fillStyle = '#FAF7F0';
+    g.fillRect(0, 0, 512, 512);
+    // Soft sky top
+    g.fillStyle = '#CFE9F3';
+    g.fillRect(0, 0, 512, 330);
+    // Sun
+    g.fillStyle = '#FFD66B';
+    g.strokeStyle = '#2C221E';
+    g.lineWidth = 10;
+    g.beginPath(); g.arc(115, 115, 48, 0, Math.PI*2); g.fill(); g.stroke();
+    // Green hills
+    g.fillStyle = '#9BC9A0';
+    g.beginPath();
+    g.moveTo(0, 310);
+    g.quadraticCurveTo(150, 210, 280, 290);
+    g.quadraticCurveTo(400, 220, 512, 280);
+    g.lineTo(512, 512); g.lineTo(0, 512); g.closePath();
+    g.fill(); g.stroke();
+    // Bottom grass band
+    g.fillStyle = '#4E8F5B';
+    g.fillRect(0, 370, 512, 142);
+    g.beginPath(); g.moveTo(0, 370); g.lineTo(512, 370); g.stroke();
+    // Onsen pool
+    g.fillStyle = '#6EC6E6';
+    g.beginPath(); g.ellipse(256, 375, 145, 42, 0, 0, Math.PI*2); g.fill(); g.stroke();
+    // Onsen steam
+    g.strokeStyle = '#FFFFFF';
+    g.lineWidth = 14;
+    g.lineCap = 'round';
+    [195, 256, 317].forEach(function(x, idx){
+      var h = idx === 1 ? 115 : 90;
+      g.beginPath();
+      g.moveTo(x, 335);
+      g.quadraticCurveTo(x - 22, 335 - h*0.35, x, 335 - h*0.65);
+      g.quadraticCurveTo(x + 22, 335 - h*0.85, x, 335 - h);
+      g.stroke();
+    });
+    // Cute plum blossom badge top-right
+    var px = 395, py = 125;
+    g.fillStyle = '#F59A8B';
+    g.strokeStyle = '#2C221E';
+    g.lineWidth = 8;
+    for (var i = 0; i < 5; i++) {
+      var ang = (i * 72 - 90) * Math.PI / 180;
+      g.beginPath();
+      g.arc(px + Math.cos(ang)*30, py + Math.sin(ang)*30, 24, 0, Math.PI*2);
+      g.fill(); g.stroke();
+    }
+    g.fillStyle = '#FFD66B';
+    g.beginPath(); g.arc(px, py, 16, 0, Math.PI*2); g.fill(); g.stroke();
+    // Title banner at bottom
+    g.fillStyle = '#FFD66B';
+    g.strokeStyle = '#2C221E';
+    g.lineWidth = 8;
+    g.beginPath();
+    if (g.roundRect) g.roundRect(76, 422, 360, 62, 24);
+    else g.rect(76, 422, 360, 62);
+    g.fill(); g.stroke();
+    g.fillStyle = '#2C221E';
+    g.font = '900 34px "Hiragino Maru Gothic ProN", "Noto Sans TC", "PingFang TC", sans-serif';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillText('九州 6 日手冊', 256, 454);
+
+    var url = c.toDataURL('image/png');
+    var a = document.getElementById('app-icon');
+    var f = document.getElementById('fav-icon');
+    if (a) a.href = url;
+    if (f) f.href = url;
+  } catch(e) {}
+})();
+</script>
+</head><body>
 <div id="top"><span>九州 6 日</span><span id="clk"></span></div>
 <main id="m"></main>
 <nav id="nav"></nav>
